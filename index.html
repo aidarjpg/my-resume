@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aidar Amangeldi - Data Science & Computer Vision Researcher</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            border: 4px solid rgba(255,255,255,0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .social-links a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .section.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        /* Education & Experience */
+        .timeline-item {
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 3px solid #667eea;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #667eea;
+        }
+
+        .timeline-item h3 {
+            color: #333;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item .meta {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item p, .timeline-item ul {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .timeline-item ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .timeline-item li {
+            margin-bottom: 5px;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Publications */
+        .publication {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .publication h3 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .publication p {
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .publication a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .publication a:hover {
+            text-decoration: underline;
+        }
+
+        /* Projects */
+        .project {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .project h3 {
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .project .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .tech-tag {
+            background: #667eea;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        /* Languages */
+        .languages {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .language {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .social-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        .section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="profile-img">
+                <i class="fas fa-user"></i>
+            </div>
+            <h1>Aidar Amangeldi</h1>
+            <p>Data Science & Computer Vision Researcher</p>
+            <p>MSc Data Science '26 | BSc Computer Science '24</p>
+            <div class="social-links">
+                <a href="https://kz.linkedin.com/in/aidar-amangeldi" target="_blank">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="https://github.com/aidarjpg" target="_blank">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="https://scholar.google.com/citations?user=xYGkRY4AAAAJ&hl=ru" target="_blank">
+                    <i class="fas fa-graduation-cap"></i> Google Scholar
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- About Me -->
+            <div class="section full-width about">
+                <h2><i class="fas fa-user-circle"></i> About Me</h2>
+                <p>I'm Aidar, a data science enthusiast with a background in computer science and research in Computer Vision. I enjoy exploring how technology can be made smarter and more efficient, whether through research, practical projects, or teaching. I'm curious, motivated, and always looking for ways to learn and create meaningful solutions.</p>
+            </div>
+
+            <!-- Education -->
+            <div class="section">
+                <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                <div class="timeline-item">
+                    <h3>MSc in Data Science</h3>
+                    <div class="meta">Nazarbayev University, Astana, Kazakhstan • 2024-2026</div>
+                    <p>Relevant Courses: Data Mining and Decision Support, Artificial Intelligence, Linear Algebra, Big Data Analytics, Discrete Mathematics, Probability and Statistics for DS, Computer Vision</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>BSc in Computer Science</h3>
+                    <div class="meta">Nazarbayev University, Astana, Kazakhstan • 2020-2024</div>
+                </div>
+            </div>
+
+            <!-- Languages -->
+            <div class="section">
+                <h2><i class="fas fa-language"></i> Languages</h2>
+                <div class="languages">
+                    <div class="language">Kazakh</div>
+                    <div class="language">Russian</div>
+                    <div class="language">English</div>
+                </div>
+            </div>
+
+            <!-- Experience -->
+            <div class="section full-width">
+                <h2><i class="fas fa-briefcase"></i> Work & Academic Experience</h2>
+                <div class="timeline-item">
+                    <h3>Research Assistant - Embedded Systems and AI (ESAI) lab</h3>
+                    <div class="meta">Prof. Jurn-Gyu Park | Astana, Kazakhstan • August 2022 - Present</div>
+                    <p>Research focused on characterizing Vision Transformer and CNN workloads on Embedded Systems (NVIDIA Jetson TX2) and developing CPU-GPU integrated DVFS governor algorithms.</p>
+                    <ul>
+                        <li>Published two papers in IEEE journal and conference</li>
+                        <li>Measuring and evaluating power consumption, time performance and energy-delay-product metrics</li>
+                        <li>Customizing tegrastats parser in Python for research needs</li>
+                        <li>Developing Dynamic Frequency Scaling algorithms to improve CPU/GPU utilization during CNN/ViT object detection</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <h3>Data Science Intern</h3>
+                    <div class="meta">Institute of Smart Technologies and Artificial Intelligence (ISSAI) • May 2022 – August 2022</div>
+                    <ul>
+                        <li>Contributed to the development of the first Central Asian dishes dataset</li>
+                        <li>Web scraped images for 10 Central Asian dishes with over 6000 items</li>
+                        <li>Trained dataset on YOLO/ResNet for 8 food classes with 80% accuracy</li>
+                        <li>Overall Precision/Recall/F-1 of 0.83/0.80/0.87 per each metric</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <h3>Teaching Assistant - Computer Networks</h3>
+                    <div class="meta">Prof. Dimitrios Zorbas | Nazarbayev University • Spring 2025</div>
+                    <ul>
+                        <li>Assisted in delivering lectures and facilitating lab sessions on core networking concepts</li>
+                        <li>Topics covered: TCP/IP, routing protocols, and network security</li>
+                        <li>Graded assignments, midterm, and final exams with constructive feedback</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="section full-width">
+                <h2><i class="fas fa-code"></i> Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Programming Languages</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">C++</span>
+                            <span class="skill-tag">Bash</span>
+                            <span class="skill-tag">SQL</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Python Libraries</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">NumPy</span>
+                            <span class="skill-tag">Pandas</span>
+                            <span class="skill-tag">Matplotlib</span>
+                            <span class="skill-tag">Seaborn</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>ML & AI Technologies</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">scikit-learn</span>
+                            <span class="skill-tag">PyTorch</span>
+                            <span class="skill-tag">TensorFlow</span>
+                            <span class="skill-tag">OpenCV</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Tools & Others</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">LaTeX</span>
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Web Scraping</span>
+                            <span class="skill-tag">Data Visualization</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Research Projects -->
+            <div class="section full-width">
+                <h2><i class="fas fa-flask"></i> Research Projects</h2>
+                <div class="project">
+                    <h3><i class="fas fa-eye"></i> CNN vs. ViT Performance Comparison</h3>
+                    <p>Conducted systematic comparison of ResNet18 and Vision Transformer variants for medical and general-purpose image classification. Achieved 3–4× faster inference and 75% parameter reduction with ViT-Small while maintaining accuracy within 3% of the best-performing model.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">PyTorch</span>
+                        <span class="tech-tag">Vision Transformers</span>
+                        <span class="tech-tag">ResNet</span>
+                        <span class="tech-tag">Image Classification</span>
+                    </div>
+                </div>
+                <div class="project">
+                    <h3><i class="fas fa-heartbeat"></i> Congenital Heart Disease Recognition</h3>
+                    <p>Employed deep learning models on combined audio (ZCHSound) and image (DICOM Chest X-ray) datasets for CHD diagnosis. Implemented late-fusion strategies achieving 73.9% accuracy on audio and 80.72% on pediatric CXR classification.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Deep Learning</span>
+                        <span class="tech-tag">Medical Imaging</span>
+                        <span class="tech-tag">Multi-modal Fusion</span>
+                        <span class="tech-tag">Audio Processing</span>
+                    </div>
+                </div>
+                <div class="project">
+                    <h3><i class="fas fa-font"></i> Removal of Text in Images</h3>
+                    <p>Designed image-processing pipeline for automated text detection and removal while preserving background integrity. Applied Google Cloud Vision API for OCR-based text localization and developed inpainting algorithms.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">OpenCV</span>
+                        <span class="tech-tag">Google Cloud Vision</span>
+                        <span class="tech-tag">Image Inpainting</span>
+                        <span class="tech-tag">OCR</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Publications -->
+            <div class="section full-width">
+                <h2><i class="fas fa-book"></i> Publications</h2>
+                <div class="publication">
+                    <h3>Patch and Model Size Characterization for On-Device Efficient-ViTs on Small Datasets Using 12 Quantitative Metrics</h3>
+                    <p><strong>Authors:</strong> J.-G. Park, A. Amangeldi, N. Fakhrutdinov, M. Karzhaubayeva, and D. Zorbas</p>
+                    <p><strong>Journal:</strong> IEEE Access, 2025</p>
+                    <a href="#" target="_blank">View Publication <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                <div class="publication">
+                    <h3>CNN Workloads Characterization and Integrated CPU-GPU DVFS Governors on Embedded Systems</h3>
+                    <p><strong>Authors:</strong> M. Karzhaubayeva, A. Amangeldi and J. -G. Park</p>
+                    <p><strong>Journal:</strong> IEEE Embedded Systems Letters</p>
+                    <a href="#" target="_blank">View Publication <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                <div class="publication">
+                    <h3>A Central Asian Food Dataset for Personalized Dietary Interventions (Acknowledgment)</h3>
+                    <p><strong>Authors:</strong> Karabay, A.; Bolatov, A.; Varol, H.A.; Chan, M.-Y.</p>
+                    <p><strong>Journal:</strong> Nutrients 2023, 15, 1728</p>
+                    <a href="#" target="_blank">View Publication <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add smooth scrolling and animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate sections on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+
+            document.querySelectorAll('.section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Add hover effects to social links
+            document.querySelectorAll('.social-links a').forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px) scale(1.05)';
+                });
+                link.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
